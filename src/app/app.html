@@ -1,0 +1,59 @@
+<div class="app">
+  <header class="header">
+    <h1>Crypto Portfolio</h1>
+  </header>
+
+  <main class="container">
+    <!-- Add Asset -->
+    <section class="card">
+      <h3>Add Asset</h3>
+
+      <input placeholder="Coin Name" [(ngModel)]="coinName" />
+      <input
+        type="number"
+        placeholder="Price per Coin"
+        [(ngModel)]="currentPrice"
+      />
+      <input
+        type="number"
+        placeholder="Amount Owned"
+        [(ngModel)]="amountOwned"
+      />
+
+      <button class="primary" (click)="addHolding()">Add Asset</button>
+    </section>
+
+    <!-- Holdings -->
+    <section class="card">
+      <h3>Holdings</h3>
+
+      <div class="asset" *ngFor="let h of holdings; let i = index">
+        <div>
+          <strong>{{ h.coinName }}</strong>
+          <small> {{ h.amountOwned }} × ${{ h.currentPrice }} </small>
+        </div>
+
+        <div class="value">
+          ${{ getAssetValue(h) | number:'1.2-2' }}
+          <button class="delete" (click)="deleteHolding(i)">✕</button>
+        </div>
+      </div>
+
+      <div class="grand-total">
+        Grand Total:
+        <strong>${{ grandTotal | number:'1.2-2' }}</strong>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="card chart-card">
+      <h3>Portfolio Distribution</h3>
+
+      <div class="chart-wrapper">
+        <canvas #portfolioChart></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 BlockheaderWeb3</footer>
+</div>
